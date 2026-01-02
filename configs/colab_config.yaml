@@ -1,0 +1,35 @@
+project:
+  name: "docstring-ai-colab"
+  description: "Automated Python Docstring Generator using CodeT5 - Colab optimized"
+
+model:
+  name: "Salesforce/codet5-base"
+  max_input_length: 256
+  max_target_length: 128
+  model_dir: "./checkpoints"
+
+lora:
+  use_lora: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  use_qlora: false
+
+data:
+  dataset_name: "claudios/code_search_net"
+  subset: "python"
+  buffer_size: 50
+  train_samples: 5000
+  val_samples: 500
+  input_column: "func_code_string"
+  target_column: "func_documentation_string"
+
+training:
+  batch_size: 16
+  learning_rate: 1.5e-4
+  epochs: 3
+  warmup_steps: 500
+  weight_decay: 0.01
+  logging_steps: 100
+  save_limit: 3
+  fp16: true
